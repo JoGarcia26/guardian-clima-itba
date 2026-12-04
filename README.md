@@ -1,181 +1,113 @@
-# 🌦️ GuardianClima ITBA
+# GuardianClima ITBA
 
-Aplicación de consola en Python que consulta el clima actual de cualquier ciudad, guarda un historial de consultas, calcula estadísticas y usa Inteligencia Artificial (Google Gemini) para dar consejos de vestimenta.
+Trabajo para el Challenge final de Tecnología (ITBA 2026).
 
-Challenge final de Tecnología, ITBA 2026.
+Integrantes: Thiago Galván, Joaquín García, Sofía Jana Moreyra y Vicente Rodríguez Rapetti.
 
-> **Equipo:** Thiago Galván, Joaquín García, Sofía Jana Moreyra y Vicente Rodríguez Rapetti
+## Qué hace
 
----
+Es un programa en Python que te muestra el clima actual de la ciudad que quieras. Para usarlo primero te tenés que registrar o iniciar sesión. Después podés:
 
-## ✨ Funcionalidades
+- Consultar el clima de una ciudad (lo sacamos de la API de OpenWeatherMap). Cada consulta queda guardada en `historial_global.csv`.
+- Ver tu historial de consultas de una ciudad, de la más nueva a la más vieja.
+- Ver estadísticas de todas las consultas: cuántas hay, cuál es la ciudad más consultada y la temperatura promedio, máxima y mínima.
+- Pedirle a la IA (Google Gemini) un consejo de qué ponerte según el clima.
 
-| Menú | Opción | Qué hace |
-|---|---|---|
-| Acceso | Iniciar sesión | Verifica usuario y contraseña contra `usuarios_simulados.csv`. Máximo 3 intentos. |
-| Acceso | Registrarme | Crea un usuario nuevo (verifica que no exista y que la contraseña sea segura). Después entra directo al menú principal. |
-| Acceso / Principal | Acerca de | Explica la app y por qué la simulación de contraseñas es insegura. |
-| Principal | Consultar clima | Pide el clima a OpenWeatherMap y lo guarda en `historial_global.csv`. |
-| Principal | Mi historial por ciudad | Muestra tus consultas de una ciudad, de la más nueva a la más vieja. |
-| Principal | Estadísticas globales | Total de consultas, ciudad más consultada, temperatura promedio, máxima y mínima. |
-| Principal | Consejo de vestimenta con IA | Gemini recomienda qué ponerse según el clima (última consulta, historial o ciudad nueva). |
+Hay dos formas de usarlo: `main.py` es la versión de consola, con menús de números, y `gui.py` es una versión con ventanas y botones que hicimos con tkinter. Las dos usan las mismas funciones, solo cambia cómo se ve.
 
-## 🧩 Cómo integra los 5 módulos
+## Los 5 módulos del curso
 
-1. **Programación:** variables, entrada de datos (`input`), menús con `while` e `if/elif`, funciones y varios archivos (módulos).
-2. **Análisis de Datos:** cada consulta se guarda en `historial_global.csv`; la app calcula estadísticas y el CSV está listo para hacer gráficos en Excel.
-3. **Inteligencia Artificial:** prompt diseñado con instrucción, contexto, datos de entrada, formato de salida y prompt negativo, enviado a Google Gemini.
-4. **Ciberseguridad:** validación de contraseñas (5 reglas con feedback y sugerencias), límite de intentos de login y API keys fuera del código.
-5. **Cloud y Conectividad:** consume dos APIs en la nube por HTTP con `requests`, el código está en GitHub y se puede ejecutar en Google Colab.
+- Programación: variables, inputs, menús con while e if, funciones y el código dividido en varios archivos.
+- Análisis de datos: el historial se guarda en un CSV, calculamos estadísticas y con ese CSV armamos los gráficos en Excel.
+- Inteligencia artificial: armamos el prompt con instrucción, contexto, datos de entrada, formato de salida y un prompt negativo, y se lo mandamos a Gemini.
+- Ciberseguridad: la contraseña tiene que cumplir varias reglas (largo, mayúscula, minúscula, número, símbolo, sin espacios), hay un máximo de 3 intentos para entrar y las API keys no están en el código.
+- Cloud y conectividad: usamos dos APIs en la nube con la librería requests, el código está en GitHub y también se puede correr en Google Colab.
 
-## 📁 Estructura del proyecto
+## Archivos
+
+- `main.py`: el programa principal (versión consola)
+- `gui.py`: la versión con ventanas
+- `usuarios.py`: registro, login y validación de contraseñas
+- `clima.py`: consulta a OpenWeatherMap y manejo del historial
+- `estadisticas.py`: cálculo de las estadísticas
+- `ia.py`: consulta a Gemini para el consejo de ropa
+- `config.py`: lee las API keys y los nombres de los archivos
+- `DECISIONES_TECNICAS.md`: explicamos por qué hicimos algunas cosas de cierta forma
+- `graficos_guardianclima.xlsx` y la carpeta `graficos_png`: los gráficos
+- `GuardianClima_Colab.ipynb`: para correrlo en Colab
+
+`usuarios_simulados.csv` e `historial_global.csv` se crean solos cuando usás el programa y no están subidos al repo.
+
+## Cómo correrlo
+
+Necesitás Python 3.9 o más nuevo. No hay que compilar nada, el mismo código anda en Windows y en Mac. Lo único que cambia son los comandos.
+
+Primero descargá el proyecto:
 
 ```
-guardian-clima-itba/
-├── main.py                  # Programa principal: menús (consola)
-├── gui.py                   # Versión con ventanas y botones (tkinter)
-├── usuarios.py              # Registro, login y validación de contraseñas
-├── clima.py                 # API de OpenWeatherMap e historial CSV
-├── estadisticas.py          # Estadísticas globales
-├── ia.py                    # API de Google Gemini (consejo de vestimenta)
-├── config.py                # Lectura de API keys y nombres de archivos
-├── requirements.txt         # Librerías necesarias
-├── DECISIONES_TECNICAS.md   # Por qué el código está hecho así
-├── .env.example             # Plantilla para las API keys
-├── .gitignore               # Archivos que NO se suben a GitHub (.env, etc.)
-├── GuardianClima_Colab.ipynb# Para ejecutar en Google Colab
-├── historial_global.csv     # Se crea solo al hacer la primera consulta
-└── usuarios_simulados.csv   # Se crea solo al registrar el primer usuario
-```
-
-## ⚙️ Instalación y ejecución (en tu computadora)
-
-Requisitos: Python 3.9 o superior. No hay que "compilar" nada: Python lee el código tal cual, así que **el mismo código anda en Windows, macOS y Linux**. Lo único que cambia son algunos comandos de la terminal.
-
-La app tiene **dos versiones** que usan exactamente las mismas funciones:
-
-- `main.py`: versión de **consola** (menús con números).
-- `gui.py`: versión con **ventanas y botones** (hecha con `tkinter`, que ya viene con Python).
-
-### 🍎 macOS / 🐧 Linux (app Terminal)
-
-```bash
-# 1. Entrar a la carpeta del proyecto
+git clone https://github.com/JoGarcia26/guardian-clima-itba.git
 cd guardian-clima-itba
+```
 
-# 2. Crear un entorno virtual (una "caja" para las librerías) e instalar
+En Mac (desde la Terminal):
+
+```
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-
-# 3. Crear el archivo de claves y completarlo (ver la sección siguiente)
 cp .env.example .env
-
-# 4. Ejecutar
-python main.py      # versión consola
-python gui.py       # versión con ventanas
+python main.py
 ```
 
-> **Ojo en Mac:** el Python que viene con macOS (`/usr/bin/python3`) trae una versión vieja de la librería de ventanas y `gui.py` puede no dejarte escribir. Si te pasa, instalá Python desde python.org o con Homebrew (`brew install python-tk@3.13`) y creá el entorno con ese: `python3.13 -m venv .venv`.
+Para la versión con ventanas, en vez de `python main.py` usá `python gui.py`.
 
-### 🪟 Windows (PowerShell)
+Ojo en Mac: el Python que trae la Mac de fábrica tiene una versión vieja de tkinter y la ventana puede no dejarte escribir. A nosotros nos pasó. Se arregla instalando Python desde python.org o con Homebrew (`brew install python-tk@3.13`) y creando el entorno con `python3.13 -m venv .venv`.
 
-En Windows el comando suele ser `python` (o `py`) en vez de `python3`. Al instalar Python desde python.org, tildá **"Add python.exe to PATH"**.
+En Windows (desde PowerShell). Cuando instalen Python, tilden la opción "Add python.exe to PATH":
 
-```powershell
-# 1. Entrar a la carpeta del proyecto
-cd guardian-clima-itba
-
-# 2. Crear el entorno virtual e instalar
+```
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-
-# 3. Crear el archivo de claves y completarlo (ver la sección siguiente)
 copy .env.example .env
 notepad .env
-
-# 4. Ejecutar
-python main.py      # versión consola
-python gui.py       # versión con ventanas
+python main.py
 ```
 
-Si PowerShell no deja activar el entorno ("la ejecución de scripts está deshabilitada"), corré una vez `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` y probá de nuevo. En la terminal clásica (cmd) se activa con `.venv\Scripts\activate.bat`.
+Si PowerShell no te deja activar el entorno, corré una vez `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`. Si usás cmd en vez de PowerShell, se activa con `.venv\Scripts\activate.bat`.
 
-> Cada vez que abras una terminal nueva, activá el entorno (paso 2, la línea de *activate*) antes de ejecutar la app.
+Cada vez que abras una terminal nueva hay que volver a activar el entorno antes de correr el programa.
 
-## 🔑 Gestión de API keys (¡importante!)
+## API keys
 
-La app necesita dos claves gratuitas. **Nunca se escriben en el código ni se suben a GitHub**: si alguien las ve, puede usarlas a nuestro nombre y agotar el cupo (o generar costos).
+El programa necesita dos claves, las dos son gratis:
 
-### 1. Conseguir las claves
+- OpenWeatherMap: te creás una cuenta en openweathermap.org y la copiás de "My API keys". Tené en cuenta que una clave nueva puede tardar hasta 2 horas en empezar a funcionar.
+- Gemini: entrás a aistudio.google.com con tu cuenta de Google y vas a "Get API key".
 
-- **OpenWeatherMap:** creá una cuenta en https://openweathermap.org, entrá a *My API keys* y copiá la clave. Ojo: una clave nueva puede tardar hasta 2 horas en activarse (mientras tanto la app avisa "API key no válida").
-- **Google Gemini:** entrá a https://aistudio.google.com con tu cuenta de Google, andá a *Get API key* y creá una.
-
-### 2. Guardarlas
-
-**Opción A: archivo `.env` (recomendada en la compu)**
-
-1. Copiá `.env.example` y renombrá la copia a `.env`.
-2. Pegá tus claves:
-   ```
-   OPENWEATHER_API_KEY=tu_clave_de_openweathermap
-   GEMINI_API_KEY=tu_clave_de_gemini
-   ```
-3. Listo. El `.gitignore` evita que `.env` se suba a GitHub.
-
-**Opción B: variables de entorno**
-
-```bash
-# macOS / Linux
-export OPENWEATHER_API_KEY="tu_clave"
-export GEMINI_API_KEY="tu_clave"
-
-# Windows (PowerShell)
-$env:OPENWEATHER_API_KEY="tu_clave"
-$env:GEMINI_API_KEY="tu_clave"
-```
-
-**Opción C: Google Colab**
-
-En el panel **🔑 Secretos** de Colab, agregá `OPENWEATHER_API_KEY` y `GEMINI_API_KEY` y activá *Acceso al notebook*. La app las lee sola.
-
-### 3. (Opcional) Cambiar el modelo de Gemini
-
-Por defecto se usa `gemini-3.5-flash-lite`. Si Google lo da de baja (la app muestra "el modelo no existe"), agregá en el `.env`:
+Las claves van en el archivo `.env` (lo creás copiando `.env.example`):
 
 ```
-GEMINI_MODEL=nombre-del-modelo-nuevo
+OPENWEATHER_API_KEY=tu_clave
+GEMINI_API_KEY=tu_clave
 ```
 
-## ☁️ Ejecutar en Google Colab
+El `.env` está en el `.gitignore`, así que no se sube a GitHub. Las claves no tienen que estar nunca en el código, porque si alguien las ve las puede usar con nuestra cuenta.
 
-1. Abrí `GuardianClima_Colab.ipynb` en Colab (*Archivo > Abrir notebook > GitHub*).
-2. Cargá las claves en **🔑 Secretos** (opción C).
-3. Ejecutá las celdas en orden.
+En Colab no se usa el `.env`: las claves se cargan en la sección de Secretos (el ícono de la llave) con esos mismos nombres, y hay que activarles el acceso al notebook.
 
-## 📊 Gráficos en Excel
+Si en algún momento Google saca el modelo de Gemini que usamos (`gemini-3.5-flash-lite`), se puede cambiar agregando `GEMINI_MODEL=otro-modelo` en el `.env`.
 
-`historial_global.csv` tiene una fila por consulta con estas columnas:
+## Gráficos en Excel
 
-`usuario, ciudad, fecha, hora, temperatura_c, sensacion_termica_c, humedad_pct, viento_kmh, condicion`
+Los gráficos salen de `historial_global.csv`. Para abrirlo en Excel conviene ir a Datos > Obtener datos > Desde texto/CSV y elegir UTF-8 y coma como delimitador, porque si lo abrís con doble clic a veces queda todo en una sola columna.
 
-Para abrirlo en Excel: **Datos > Obtener datos > Desde texto/CSV**, origen **UTF-8** y delimitador **Coma** (si lo abrís con doble clic, Excel en español puede juntar todo en una sola columna).
+Hicimos tres gráficos:
 
-- **Barras:** consultas por ciudad → tabla dinámica con `ciudad` en Filas y Cuenta de `ciudad` en Valores.
-- **Línea:** evolución de `temperatura_c` según `fecha` y `hora` (filtrando una ciudad).
-- **Torta:** proporción de cada `condicion` (cielo claro, nubes, lluvia...) → tabla dinámica con `condicion` en Filas y su cuenta en Valores.
+- Barras: cuántas consultas tiene cada ciudad. Lo contamos con `CONTAR.SI`.
+- Torta: qué porcentaje de las consultas es de cada ciudad, con la misma tabla.
+- Línea: cómo fue cambiando la temperatura de Buenos Aires según la fecha y la hora de cada consulta.
 
-## ⚠️ Aviso de seguridad
+## Sobre la seguridad
 
-Esta app es una **simulación educativa**: los usuarios y contraseñas se guardan **en texto plano** en `usuarios_simulados.csv`. Eso es inseguro: cualquiera que abra el archivo ve todas las contraseñas. En una aplicación real se guarda solo el **hash** de la contraseña (con *salt* y algoritmos lentos como bcrypt o Argon2), se usa HTTPS y se suma MFA. Por eso el archivo **no se sube al repositorio** (está en el `.gitignore`, igual que `historial_global.csv`): cada uno lo genera al registrarse. Igual, **usá únicamente usuarios y contraseñas de prueba**, nunca una contraseña real.
-
-## 🛠️ Tecnologías
-
-- Python 3
-- [requests](https://requests.readthedocs.io/) para las llamadas HTTP
-- [python-dotenv](https://pypi.org/project/python-dotenv/) para leer el archivo `.env`
-- API de [OpenWeatherMap](https://openweathermap.org/current) (clima actual)
-- API de [Google Gemini](https://ai.google.dev/) (IA generativa)
-- GitHub y Google Colab
+Las contraseñas se guardan tal cual en `usuarios_simulados.csv`, sin ningún tipo de protección. Lo hicimos así porque es una simulación para el trabajo, pero en una app de verdad esto está mal: cualquiera que abra el archivo ve todas las contraseñas. Lo correcto es guardar solo un hash de la contraseña (con salt y algo como bcrypt), usar HTTPS y agregar un segundo factor. Por eso ese archivo no está en el repo, y recomendamos usar solo contraseñas de prueba.
