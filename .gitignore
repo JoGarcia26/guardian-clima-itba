@@ -1,0 +1,15 @@
+# Claves privadas: NUNCA subir a GitHub
+.env
+
+# Archivos de Python que se generan solos
+__pycache__/
+*.pyc
+
+.venv/
+
+# Datos reales de uso (usuarios con contraseñas y consultas): no se suben
+usuarios_simulados.csv
+historial_global.csv
+
+# Archivos de sistema de Mac
+.DS_Store
